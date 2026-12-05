@@ -1,0 +1,72 @@
+body {
+    background-color: #F4F6F9;
+    color: #1D1D1F;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    }
+    
+    .macos-header {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+    
+    .squircle {
+    border-radius: 26% / 26%;
+    }
+    
+    .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    }
+    
+    .tooltip-box,
+    .popover-box {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px) scale(0.98);
+    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .tooltip-trigger:hover .tooltip-box,
+    .popover-trigger:hover .popover-box,
+    .popover-box.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    }
+    
+    @keyframes slideUpFade {
+    from {
+    opacity: 0;
+    transform: translateY(16px);
+    }
+    to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+    }
+    
+    .toast-enter {
+    animation: slideUpFade 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+    }
+    
+    ::-webkit-scrollbar-track {
+    background: #F4F6F9;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+    }

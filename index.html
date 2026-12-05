@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InternRadar — კარიერული სტარტი სტუდენტებისთვის</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Georgian"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            brand: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            macBg: '#F4F6F9',
+            macCard: '#FFFFFF',
+            macBlue: '#007AFF',
+            macBlueHover: '#0062CC',
+            macBorder: '#E5E7EB',
+            macText: '#1D1D1F',
+            macSubtext: '#6E6E73',
+          },
+          boxShadow: {
+            mac: '0 2px 12px -2px rgba(0, 0, 0, 0.04), 0 1px 2px 0 rgba(0, 0, 0, 0.03)',
+            macHover: '0 14px 30px -6px rgba(0, 122, 255, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04)',
+            popover: '0 12px 32px -4px rgba(15, 23, 42, 0.14), 0 4px 12px -2px rgba(15, 23, 42, 0.06)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-100 selection:text-blue-700">
+
+  <header class="macos-header sticky top-0 z-40 border-b border-gray-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        
+        <div class="flex items-center gap-8">
+          <a href="#" onclick="switchTab('vacancies'); return false;" class="flex items-center gap-2.5 group focus:outline-none">
+            <div class="relative w-9 h-9 flex items-center justify-center">
+              <svg class="w-9 h-9 overflow-visible" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="radarArcGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#007AFF" />
+                    <stop offset="100%" stop-color="#38BDF8" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M29.5 14.5A12 12 0 1 1 21.5 6.5"
+                  stroke="url(#radarArcGrad)"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  class="transition-transform duration-500 origin-center group-hover:rotate-45"
+                />
+                <circle cx="18" cy="18" r="6.5" stroke="#007AFF" stroke-opacity="0.22" stroke-width="1.75" />
+                <path d="M18 18L26.5 9.5" stroke="#007AFF" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="18" cy="18" r="2.6" fill="#0F172A" />
+                <circle cx="26.8" cy="9.2" r="3" fill="#007AFF" />
+                <circle cx="26.8" cy="9.2" r="5.5" fill="#007AFF" fill-opacity="0.18" />
+              </svg>
+            </div>
+            <span class="font-brand text-[21px] tracking-[-0.035em] leading-none flex items-baseline">
+              <span class="font-extrabold text-gray-900">intern</span>
+              <span class="font-semibold text-[#007AFF]">radar</span>
+            </span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-1.5" aria-label="მთავარი ნავიგაცია">
+            <button id="nav-vacancies" onclick="switchTab('vacancies')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-blue-50/90 text-[#007AFF] transition-colors">
+              ვაკანსიები
+            </button>
+            <button id="nav-applications" onclick="switchTab('applications')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 transition-colors flex items-center gap-2">
+              <span>ჩემი განაცხადები</span>
+              <span id="app-count-badge" class="inline-flex items-center justify-center min-w-[22px] px-1.5 py-0.5 text-xs font-semibold rounded-full bg-blue-100/80 text-[#007AFF]">3</span>
+            </button>
+            <button id="nav-saved" onclick="switchTab('saved')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100/80 transition-colors flex items-center gap-2">
+              <span>შენახული</span>
+              <span id="saved-count-badge" class="inline-flex items-center justify-center min-w-[22px] px-1.5 py-0.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-600">5</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative" id="profile-dropdown-container">
+            <button
+              id="profile-menu-btn"
+              onclick="toggleProfileDropdown(event)"
+              class="flex items-center gap-2.5 pl-1.5 pr-3 py-1.5 rounded-2xl bg-white border border-gray-200/90 hover:border-blue-300 shadow-xs transition-all focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              aria-expanded="false"
+              aria-haspopup="true"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=120&q=80"
+                onerror="this.src='https://placehold.co/80x80/007AFF/FFFFFF?text=GM'"
+                alt="გურო მ."
+                class="w-8 h-8 rounded-xl object-cover border border-gray-200/60"
+              />
+              <span class="hidden sm:inline text-sm font-semibold text-gray-800">გურო მ.</span>
+              <i data-lucide="chevron-down" id="profile-chevron" class="w-4 h-4 text-gray-400 transition-transform duration-200"></i>
+            </button>
+
+            <div
+              id="profile-dropdown"
+              class="hidden absolute right-0 mt-2.5 w-68 rounded-2xl bg-white border border-gray-200/90 shadow-popover py-2 z-50 origin-top-right"
+            >
+              <div class="px-4 py-3 border-b border-gray-100 flex items-center gap-3">
+                <img
+                  src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=120&q=80"
+                  onerror="this.src='https://placehold.co/80x80/007AFF/FFFFFF?text=GM'"
+                  alt="გურო მაისურაძე"
+                  class="w-10 h-10 rounded-xl object-cover border border-gray-200/70 shrink-0"
+                />
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-gray-900 truncate">გურო მაისურაძე</p>
+                  <p class="text-xs text-gray-500 truncate mt-0.5">guro.maisuradze@example.ge</p>
+                </div>
+              </div>
+
+              <div class="p-1.5 space-y-0.5">
+                <button
+                  onclick="openSettingsModal(); closeProfileDropdown();"
+                  class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-100/80 hover:text-gray-900 flex items-center gap-2.5 transition-colors"
+                >
+                  <i data-lucide="user" class="w-4 h-4 text-gray-500"></i>
+                  <span>პროფილი</span>
+                </button>
+                <button
+                  onclick="openCvModal(); closeProfileDropdown();"
+                  class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-blue-50 hover:text-[#007AFF] flex items-center gap-2.5 transition-colors"
+                >
+                  <i data-lucide="file-pen-line" class="w-4 h-4 text-[#007AFF]"></i>
+                  <span>CV-ს რედაქტირება</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <button
+            id="mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            class="md:hidden p-2 rounded-xl text-gray-600 hover:text-gray-900 hover:bg-gray-100 focus:outline-none"
+            aria-label="მენიუს გახსნა"
+          >
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-gray-100 space-y-1">
+        <button onclick="switchTab('vacancies'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold bg-blue-50 text-[#007AFF]">
+          ვაკანსიები
+        </button>
+        <button onclick="switchTab('applications'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center justify-between">
+          <span>ჩემი განაცხადები</span>
+          <span id="mobile-app-count" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-blue-100 text-[#007AFF]">3</span>
+        </button>
+        <button onclick="switchTab('saved'); toggleMobileMenu();" class="w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center justify-between">
+          <span>შენახული</span>
+          <span id="mobile-saved-count" class="px-2 py-0.5 text-xs font-semibold rounded-full bg-gray-100 text-gray-600">5</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <section class="mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+            გამარჯობა, გურო
+          </h1>
+          <p class="text-sm text-gray-500 mt-1">
+            აღმოაჩინე შენს უნარებზე მორგებული სტაჟირებები და Junior პოზიციები.
+          </p>
+        </div>
+
+        <div class="relative tooltip-trigger inline-flex items-center gap-4 px-4 py-3 rounded-2xl bg-white border border-gray-200/90 shadow-mac self-start lg:self-auto">
+          <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+            <svg class="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="14.5" fill="none" stroke="#E5E7EB" stroke-width="3.2" />
+              <circle
+                id="match-summary-ring"
+                cx="18"
+                cy="18"
+                r="14.5"
+                fill="none"
+                stroke="#007AFF"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-dasharray="91.1"
+                stroke-dashoffset="18"
+                class="transition-all duration-500"
+              />
+            </svg>
+            <i data-lucide="radar" class="w-4 h-4 text-[#007AFF] absolute"></i>
+          </div>
+
+          <div class="flex flex-col">
+            <div class="flex items-center justify-between gap-3">
+              <span id="match-summary-count" class="text-xs font-bold text-gray-900">24 / 30 ვაკანსია</span>
+              <button type="button" aria-label="ინფორმაცია შესაბამისობაზე" class="text-gray-400 hover:text-[#007AFF] transition-colors focus:outline-none shrink-0">
+                <i data-lucide="info" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-1.5 w-full">
+              <div class="flex-1 h-1.5 rounded-full bg-gray-100 overflow-hidden">
+                <div id="match-summary-bar" class="h-full w-[80%] rounded-full bg-gradient-to-r from-[#007AFF] to-emerald-500 transition-all duration-500"></div>
+              </div>
+              <span id="match-summary-percent" class="text-[11px] font-bold text-[#007AFF] leading-none shrink-0">80%</span>
+            </div>
+          </div>
+
+          <div class="tooltip-box absolute left-0 sm:right-0 sm:left-auto top-full mt-2 w-76 p-3 rounded-xl bg-gray-900 text-white text-xs leading-relaxed shadow-xl z-30 pointer-events-none">
+            აჩვენებს პლატფორმაზე განთავსებული 30 ვაკანსიიდან რამდენს შეესაბამება შენი CV მინიმუმ 51%-ით (მათ შორის AI რეკომენდაციით გაუმჯობესებადი ვაკანსიების ჩათვლით).
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 sm:p-4 rounded-2xl bg-white border border-gray-200/90 shadow-mac">
+        <div class="flex flex-col md:flex-row gap-3">
+          
+          <div class="flex-1 relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+              <i data-lucide="search" class="w-4 h-4"></i>
+            </div>
+            <input
+              type="text"
+              id="search-input"
+              onkeydown="if(event.key==='Enter'){ applyFilters(); }"
+              oninput="applyFilters()"
+              placeholder="ძებნა პოზიციით, კომპანიით ან ტექნოლოგიით (მაგ. React, Figma, SQL)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#F4F6F9] border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-2 focus:ring-blue-500/15 text-sm text-gray-900 placeholder-gray-400 outline-none transition-all"
+            />
+          </div>
+
+          <div class="md:w-56 relative">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+              <i data-lucide="briefcase" class="w-4 h-4"></i>
+            </div>
+            <select
+              id="format-filter"
+              onchange="applyFilters()"
+              aria-label="სამუშაო ფორმატი"
+              class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-[#F4F6F9] border border-transparent focus:bg-white focus:border-[#007AFF] focus:ring-2 focus:ring-blue-500/15 text-sm font-medium text-gray-700 outline-none transition-all cursor-pointer appearance-none"
+            >
+              <option value="all">ყველა ფორმატი</option>
+              <option value="Remote">დისტანციური</option>
+              <option value="Hybrid">ჰიბრიდული</option>
+              <option value="On-site">ოფისი</option>
+            </select>
+            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-400">
+              <i data-lucide="chevron-down" class="w-4 h-4"></i>
+            </div>
+          </div>
+
+          <button
+            onclick="applyFilters()"
+            class="px-6 py-2.5 rounded-xl bg-[#007AFF] hover:bg-[#0062CC] active:scale-[0.99] text-white text-sm font-semibold shadow-sm shadow-blue-500/20 flex items-center justify-center gap-2 transition-all shrink-0"
+          >
+            <i data-lucide="search" class="w-4 h-4"></i>
+            <span>ძებნა</span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2.5">
+          <h2 id="section-heading" class="text-lg font-bold text-gray-900">
+            ვაკანსიები
+          </h2>
+          <span id="visible-jobs-count" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gray-200/80 text-gray-700">
+            30
+          </span>
+        </div>
+        <span id="pagination-status-text" class="text-xs font-medium text-gray-500">
+          ნაჩვენებია 10 / 30 ვაკანსია
+        </span>
+      </div>
+
+      <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+      <div id="infinite-scroll-sentinel" class="mt-8 flex flex-col items-center justify-center py-4">
+        <div id="scroll-loader" class="hidden items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-gray-200/90 shadow-mac text-xs font-semibold text-gray-600">
+          <span class="w-4 h-4 rounded-full border-2 border-[#007AFF] border-t-transparent animate-spin"></span>
+          <span>იტვირთება მომდევნო ვაკანსიები...</span>
+        </div>
+      </div>
+
+      <div id="empty-state" class="hidden rounded-2xl bg-white border border-gray-200 p-12 text-center shadow-mac">
+        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-[#007AFF] flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="search-x" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-base font-bold text-gray-900">ვაკანსიები ვერ მოიძებნა</h3>
+        <p class="text-sm text-gray-500 mt-1 max-w-md mx-auto">
+          სცადე სხვა საძიებო სიტყვა ან გაასუფთავე ფილტრები ყველა შეთავაზების სანახავად.
+        </p>
+        <button onclick="resetFilters(); switchTab('vacancies');" class="mt-4 px-5 py-2.5 rounded-xl bg-[#007AFF] hover:bg-[#0062CC] text-white text-sm font-semibold transition-colors">
+          ყველა ვაკანსიის ჩვენება
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="mt-12 border-t border-gray-200/80 bg-white/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-5 h-5" viewBox="0 0 36 36" fill="none">
+          <path d="M29.5 14.5A12 12 0 1 1 21.5 6.5" stroke="#007AFF" stroke-width="3" stroke-linecap="round" />
+          <path d="M18 18L26.5 9.5" stroke="#007AFF" stroke-width="2.6" stroke-linecap="round" />
+          <circle cx="18" cy="18" r="3" fill="#0F172A" />
+          <circle cx="26.8" cy="9.2" r="3.2" fill="#007AFF" />
+        </svg>
+        <span class="font-brand font-bold text-gray-800">intern<span class="text-[#007AFF]">radar</span></span>
+        <span>•</span>
+        <span>© 2026 InternRadar. ყველა უფლება დაცულია.</span>
+      </div>
+      <nav class="flex flex-wrap items-center justify-center gap-5" aria-label="ფუტერის ბმულები">
+        <a href="#" onclick="showToast('გვერდი „ჩვენ შესახებ“ მალე დაემატება.'); return false;" class="hover:text-[#007AFF] transition-colors">ჩვენ შესახებ</a>
+        <a href="#" onclick="showToast('კონფიდენციალურობის პოლიტიკა დაცულია.'); return false;" class="hover:text-[#007AFF] transition-colors">კონფიდენციალურობა</a>
+        <a href="#" onclick="showToast('დახმარების ცენტრი: support@internradar.ge'); return false;" class="hover:text-[#007AFF] transition-colors">დახმარება</a>
+        <a href="#" onclick="showToast('კონტაქტი: hello@internradar.ge'); return false;" class="hover:text-[#007AFF] transition-colors">კონტაქტი</a>
+      </nav>
+    </div>
+  </footer>
+
+  <div id="cv-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-gray-200 max-w-lg w-full p-6 shadow-2xl animate-[slideUpFade_0.2s_ease-out]">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 squircle bg-blue-50 text-[#007AFF] flex items-center justify-center">
+            <i data-lucide="file-pen-line" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-gray-900">CV-ს რედაქტირება</h3>
+            <p class="text-xs text-gray-500">მართე არსებული რეზიუმე ან ატვირთე ახალი ფაილი</p>
+          </div>
+        </div>
+        <button onclick="closeCvModal()" class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#F4F6F9]">
+        <button
+          id="cv-tab-edit"
+          onclick="switchCvModalTab('edit')"
+          class="py-2 px-3 rounded-lg bg-white text-gray-900 shadow-2xs text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+        >
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-[#007AFF]"></i>
+          <span>არსებული CV-ს რედაქტირება</span>
+        </button>
+        <button
+          id="cv-tab-upload"
+          onclick="switchCvModalTab('upload')"
+          class="py-2 px-3 rounded-lg text-gray-600 hover:text-gray-900 text-xs font-semibold flex items-center justify-center gap-1.5 transition-all"
+        >
+          <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+          <span>ახალი CV-ს ატვირთვა</span>
+        </button>
+      </div>
+
+      <div id="cv-panel-edit" class="mt-4">
+        <div id="modal-tip-banner" class="hidden mb-4 p-3.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs text-amber-950 flex items-start gap-2.5">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+          <div class="flex-1">
+            <p class="font-bold text-amber-900" id="modal-tip-title">რეკომენდაცია:</p>
+            <p class="mt-0.5 text-amber-800 leading-relaxed" id="modal-tip-text"></p>
+            <button
+              id="modal-apply-skill-btn"
+              onclick="applySuggestedSkill()"
+              class="mt-2.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold transition-colors"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>უნარების დამატება CV-ში</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="block text-xs font-semibold text-gray-700 mb-1">სასურველი მიმართულება</label>
+          <input
+            type="text"
+            id="cv-headline-input"
+            value="Junior Frontend & UI/UX Developer"
+            class="w-full px-3.5 py-2 rounded-xl bg-[#F4F6F9] border border-gray-200/80 focus:bg-white focus:border-[#007AFF] text-sm text-gray-800 outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">შენი უნარები CV-ში:</label>
+          <div id="modal-skills-list" class="flex flex-wrap gap-1.5 p-3 rounded-xl bg-[#F4F6F9] border border-gray-200/80 min-h-[68px]"></div>
+
+          <div class="mt-2.5 flex gap-2">
+            <input
+              type="text"
+              id="new-skill-input"
+              onkeydown="if(event.key==='Enter'){ addCustomSkill(); }"
+              placeholder="ახალი უნარის დამატება (მაგ. TypeScript, SQL)..."
+              class="flex-1 px-3.5 py-2 rounded-xl bg-[#F4F6F9] border border-gray-200/80 focus:bg-white focus:border-[#007AFF] text-sm outline-none"
+            />
+            <button
+              onclick="addCustomSkill()"
+              class="px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-semibold transition-colors"
+            >
+              დამატება
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="cv-panel-upload" class="hidden mt-4">
+        <label
+          for="cv-file-input"
+          class="flex flex-col items-center justify-center p-8 rounded-2xl border-2 border-dashed border-gray-300 hover:border-[#007AFF] bg-[#F4F6F9]/60 hover:bg-blue-50/40 cursor-pointer transition-all text-center"
+        >
+          <div class="w-11 h-11 squircle bg-blue-100/80 text-[#007AFF] flex items-center justify-center mb-3">
+            <i data-lucide="upload-cloud" class="w-5 h-5"></i>
+          </div>
+          <p class="text-sm font-semibold text-gray-900">აირჩიე ფაილი ან გადმოიტანე აქ</p>
+          <p class="text-xs text-gray-500 mt-1">მხარდაჭერილი ფორმატები: PDF, DOCX (მაქს. 10MB)</p>
+          <span class="mt-4 px-4 py-2 rounded-xl bg-white border border-gray-200 text-xs font-semibold text-gray-700 shadow-2xs">
+            ფაილის არჩევა
+          </span>
+          <input id="cv-file-input" type="file" accept=".pdf,.doc,.docx" class="hidden" onchange="handleCvFileUpload(event)" />
+        </label>
+
+        <div class="mt-3 p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex items-center justify-between text-xs">
+          <div class="flex items-center gap-2 text-emerald-800 font-medium">
+            <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-600"></i>
+            <span id="current-cv-filename">Guro_Maisuradze_CV_2026.pdf</span>
+          </div>
+          <span class="text-emerald-600 font-semibold">აქტიური</span>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-4 border-t border-gray-100 flex justify-end gap-2">
+        <button
+          onclick="closeCvModal()"
+          class="px-5 py-2.5 rounded-xl bg-[#007AFF] hover:bg-[#0062CC] text-white text-sm font-semibold shadow-xs transition-colors"
+        >
+          შენახვა და დახურვა
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900/40 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl border border-gray-200 max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="user" class="w-5 h-5 text-[#007AFF]"></i>
+          <h3 class="text-base font-bold text-gray-900">პროფილი</h3>
+        </div>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="mt-4 space-y-3 text-sm">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-[#F4F6F9]">
+          <img
+            src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=120&q=80"
+            alt="გურო მაისურაძე"
+            class="w-12 h-12 rounded-xl object-cover"
+          />
+          <div>
+            <p class="font-bold text-gray-900">გურო მაისურაძე</p>
+            <p class="text-xs text-gray-500">თბილისი, საქართველო</p>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 mb-1">ელ-ფოსტა</label>
+          <input type="text" value="guro.maisuradze@example.ge" class="w-full px-3.5 py-2 rounded-xl bg-[#F4F6F9] border border-gray-200/80 text-gray-800 font-medium" readonly />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 mb-1">ტელეფონი</label>
+          <input type="text" value="+995 555 12 34 56" class="w-full px-3.5 py-2 rounded-xl bg-[#F4F6F9] border border-gray-200/80 text-gray-800 font-medium" readonly />
+        </div>
+      </div>
+      <div class="mt-6 flex justify-end">
+        <button onclick="closeSettingsModal(); showToast('პროფილის მონაცემები შენახულია.');" class="px-5 py-2 rounded-xl bg-[#007AFF] hover:bg-[#0062CC] text-white text-sm font-semibold transition-colors">
+          დახურვა
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
